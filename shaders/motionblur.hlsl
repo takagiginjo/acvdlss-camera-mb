@@ -52,7 +52,7 @@ void main(uint3 id : SV_DispatchThreadID)
         return;
     }
 
-    int n = clamp(int(samples), 2, 32);
+    const int n = 32;
     float jitter = noise(id.xy, frame) - 0.5;
     float3 sum = float3(0.0, 0.0, 0.0);
     [loop]
