@@ -399,7 +399,7 @@ static void draw_window(effect_runtime *runtime)
         ImGui::SetTooltip("AMD's RCAS, run on the DLSS output before the HUD is drawn.");
 
     int blur = int(std::lround(g_settings.blur * 100.0f));
-    if (ImGui::SliderInt("Motion blur", &blur, 0, 100, "%d%%"))
+    if (ImGui::SliderInt("Motion blur intensity", &blur, 0, 100, "%d%%"))
     {
         g_settings.blur = float(blur) / 100.0f;
         reshade::set_config_value(nullptr, SECTION, "MotionBlur", blur);
@@ -415,7 +415,7 @@ static void draw_window(effect_runtime *runtime)
                           "Turn the game's own motion blur off.");
 
     int blur_limit = int(std::lround(g_settings.blur_limit * 100.0f));
-    if (ImGui::SliderInt("Longest blur", &blur_limit, 1, 15, "%d%%"))
+    if (ImGui::SliderInt("Maximum blur length", &blur_limit, 1, 15, "%d%%"))
     {
         g_settings.blur_limit = float(blur_limit) / 100.0f;
         reshade::set_config_value(nullptr, SECTION, "MotionBlurLimit", blur_limit);
